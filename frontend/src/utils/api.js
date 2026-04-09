@@ -1,7 +1,10 @@
 import axios from 'axios';
 
-// Uses VITE_API_URL in production (set in Vercel), falls back to localhost in dev
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000/api';
+// Production backend on Render, falls back to local dev server
+const API_URL = import.meta.env.VITE_API_URL || 
+  (import.meta.env.DEV 
+    ? 'http://localhost:4000/api' 
+    : 'https://ipl-predictor-backend-mctf.onrender.com/api');
 
 export const predictMatch = async (teamA, teamB) => {
   try {
