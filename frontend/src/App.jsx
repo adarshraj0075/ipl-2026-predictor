@@ -65,7 +65,35 @@ function App() {
           className="text-center mb-12"
         >
           <div className="inline-flex items-center justify-center p-2 mb-6 rounded-full bg-white/10 border border-slate-700">
-            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/84/Indian_Premier_League_Official_Logo.svg/1200px-Indian_Premier_League_Official_Logo.svg.png" alt="IPL Logo" className="w-16 h-16 object-contain" />
+            <svg className="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              {/* Trophy cup */}
+              <defs>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#FFD700" />
+                  <stop offset="50%" stopColor="#FFA500" />
+                  <stop offset="100%" stopColor="#FF8C00" />
+                </linearGradient>
+                <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#4F46E5" />
+                  <stop offset="100%" stopColor="#7C3AED" />
+                </linearGradient>
+              </defs>
+              {/* Base plate */}
+              <rect x="20" y="56" width="24" height="4" rx="2" fill="url(#goldGrad)" />
+              {/* Stem */}
+              <rect x="28" y="48" width="8" height="10" rx="2" fill="url(#goldGrad)" />
+              {/* Cup body */}
+              <path d="M16 10 Q14 30 20 42 Q26 48 32 48 Q38 48 44 42 Q50 30 48 10 Z" fill="url(#goldGrad)" />
+              {/* Cup handles */}
+              <path d="M16 14 Q8 18 10 28 Q12 34 16 32" stroke="url(#goldGrad)" strokeWidth="3" fill="none" strokeLinecap="round" />
+              <path d="M48 14 Q56 18 54 28 Q52 34 48 32" stroke="url(#goldGrad)" strokeWidth="3" fill="none" strokeLinecap="round" />
+              {/* IPL text on cup */}
+              <text x="32" y="32" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#1E1B4B" fontFamily="Arial, sans-serif">IPL</text>
+              {/* Stars */}
+              <circle cx="32" cy="16" r="2" fill="#FF6B35" />
+              <circle cx="25" cy="20" r="1.5" fill="#FF6B35" />
+              <circle cx="39" cy="20" r="1.5" fill="#FF6B35" />
+            </svg>
           </div>
           <h1 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">
             IPL <span className="text-transparent bg-gradient-to-r from-purple-400 to-blue-400 text-gradient">2026</span> Predictor
